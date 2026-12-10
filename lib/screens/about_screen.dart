@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../widgets/app_logo.dart';
+
 const repositoryUrl = 'https://github.com/mil-ast/sudoku';
 
 /// Публичная копия файла LICENSE в репозитории.
@@ -22,6 +24,8 @@ class const AboutScreen({super.key}) extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
               children: [
+                const Center(child: AppLogo(size: 88)),
+                const SizedBox(height: 20),
                 Text(
                   'Это опенсорс-проект. Игра бесплатная и без рекламы.',
                   style: Theme.of(context).textTheme.titleMedium

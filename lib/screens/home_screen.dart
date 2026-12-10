@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../game/difficulty.dart';
+import '../widgets/app_logo.dart';
 import 'about_screen.dart';
 import 'game_screen.dart';
 
@@ -19,15 +20,8 @@ class const HomeScreen({super.key}) extends StatelessWidget {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
                     children: [
-                      Text(
-                        'СУДОКУ',
-                        style: Theme.of(context).textTheme.headlineLarge
-                            ?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 6,
-                            ),
-                      ),
-                      const SizedBox(height: 8),
+                      const Center(child: AppLogo()),
+                      const SizedBox(height: 20),
                       Text(
                         'У каждой партии одно решение. Выберите, насколько пустым будет поле.',
                         style: Theme.of(context).textTheme.bodyLarge

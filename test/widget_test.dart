@@ -9,10 +9,12 @@ void main() {
   testWidgets('home offers four difficulties', (tester) async {
     await tester.pumpWidget(const SudokuApp());
 
-    expect(find.text('СУДОКУ'), findsOneWidget);
+    expect(find.byKey(const ValueKey('app-logo')), findsOneWidget);
+    expect(find.bySemanticsLabel('Судоку'), findsOneWidget);
     expect(find.text('Лёгкий'), findsOneWidget);
     expect(find.text('Средний'), findsOneWidget);
     expect(find.text('Сложный'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Эксперт'), 200);
     expect(find.text('Эксперт'), findsOneWidget);
     expect(find.text('Об игре'), findsOneWidget);
   });

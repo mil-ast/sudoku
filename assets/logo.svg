@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" rx="224" fill="#CADBD1"/>
+  <rect x="148" y="148" width="728" height="728" rx="44" fill="#F7F4EE" stroke="#1B2430" stroke-width="26"/>
+  <rect x="390" y="390" width="244" height="244" fill="#B7DDD2"/>
+  <line x1="390" y1="168" x2="390" y2="856" stroke="#7E988F" stroke-width="18"/>
+  <line x1="634" y1="168" x2="634" y2="856" stroke="#7E988F" stroke-width="18"/>
+  <line x1="168" y1="390" x2="856" y2="390" stroke="#7E988F" stroke-width="18"/>
+  <line x1="168" y1="634" x2="856" y2="634" stroke="#7E988F" stroke-width="18"/>
+  <g font-family="DejaVu Sans, Liberation Sans, sans-serif" font-weight="bold" font-size="168" text-anchor="middle">
+    <text x="269" y="348" fill="#1B2430">9</text>
+    <text x="755" y="348" fill="#1B2430">4</text>
+    <text x="512" y="580" fill="#0B6B58">5</text>
+    <text x="269" y="824" fill="#1B2430">1</text>
+    <text x="512" y="824" fill="#0B6B58">7</text>
+  </g>
+</svg>
