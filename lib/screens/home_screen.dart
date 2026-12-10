@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../game/difficulty.dart';
+import 'about_screen.dart';
 import 'game_screen.dart';
 
 class const HomeScreen({super.key}) extends StatelessWidget {
@@ -12,34 +13,61 @@ class const HomeScreen({super.key}) extends StatelessWidget {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+            child: Column(
               children: [
-                Text(
-                  'СУДОКУ',
-                  style: Theme.of(context).textTheme.headlineLarge
-                      ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 6),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'У каждой партии одно решение. Выберите, насколько пустым будет поле.',
-                  style: Theme.of(context).textTheme.bodyLarge
-                      ?.copyWith(color: scheme.onSurfaceVariant),
-                ),
-                const SizedBox(height: 28),
-                for (final difficulty in Difficulty.values) ...[
-                  _DifficultyCard(
-                    difficulty: difficulty,
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => GameScreen(difficulty: difficulty),
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+                    children: [
+                      Text(
+                        'СУДОКУ',
+                        style: Theme.of(context).textTheme.headlineLarge
+                            ?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 6,
+                            ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'У каждой партии одно решение. Выберите, насколько пустым будет поле.',
+                        style: Theme.of(context).textTheme.bodyLarge
+                            ?.copyWith(color: scheme.onSurfaceVariant),
+                      ),
+                      const SizedBox(height: 28),
+                      for (final difficulty in Difficulty.values) ...[
+                        _DifficultyCard(
+                          difficulty: difficulty,
+                          onTap: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    GameScreen(difficulty: difficulty),
+                              ),
+                            );
+                          },
                         ),
-                      );
-                    },
+                        const SizedBox(height: 12),
+                      ],
+                    ],
                   ),
-                  const SizedBox(height: 12),
-                ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 0, 24, 8),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton(
+                      key: const ValueKey('about'),
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const AboutScreen(),
+                          ),
+                        );
+                      },
+                      child: const Text('Об игре'),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),

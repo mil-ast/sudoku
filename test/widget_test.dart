@@ -14,6 +14,26 @@ void main() {
     expect(find.text('Средний'), findsOneWidget);
     expect(find.text('Сложный'), findsOneWidget);
     expect(find.text('Эксперт'), findsOneWidget);
+    expect(find.text('Об игре'), findsOneWidget);
+  });
+
+  testWidgets('about screen names the repository and the license', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const SudokuApp());
+    await tester.tap(find.byKey(const ValueKey('about')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(
+      find.text('Это опенсорс-проект. Игра бесплатная и без рекламы.'),
+      findsOneWidget,
+    );
+    expect(find.text('https://github.com/mil-ast/sudoku'), findsOneWidget);
+    expect(
+      find.text('https://github.com/mil-ast/sudoku/blob/main/LICENSE'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('tapping a level starts a game', (tester) async {
