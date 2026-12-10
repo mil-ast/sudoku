@@ -15,6 +15,11 @@ if (keystorePropertiesFile.exists()) {
     }
 }
 
+// базовое имя архива, которое будет использоваться при сборке apk
+base {
+    archivesName.set("sudoku")
+}
+
 android {
     namespace = "ru.mil_ast.sudoku"
     compileSdk = flutter.compileSdkVersion
