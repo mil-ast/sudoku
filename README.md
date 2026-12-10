@@ -3,7 +3,7 @@
 A free, open-source Sudoku game built with Flutter.
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![Flutter](https://img.shields.io/badge/-flutter-blue?style=flat-square&logo=flutter)](https://flutter.dev)
+[![Flutter](https://img.shields.io/badge/flutter-blue?logo=flutter)](https://flutter.dev)
 
 ## Features
 
