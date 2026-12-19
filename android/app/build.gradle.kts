@@ -74,9 +74,17 @@ android {
         }
     }
 
+    // ABI splits produce one shrunk APK per architecture. An app bundle
+    // already packages every ABI, and AGP fails if several shrunk APKs
+    // are present during buildReleasePreBundle.
+    val buildingBundle =
+        gradle.startParameter.taskNames.any { task ->
+            task.contains("bundle", ignoreCase = true)
+        }
+
     splits {
         abi {
-            isEnable = true
+            isEnable = !buildingBundle
             reset()
             include("armeabi-v7a", "arm64-v8a")
             isUniversalApk = true
